@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brian Adems — Web Designer / UI Designer / Framer Specialist</title>
+<meta name="description" content="Brian Adems — Web Designer, UI Designer and Framer Specialist. Portfolio, experience and contact.">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --bg-alt:#131315;
+    --text:#f4f3ef;
+    --muted:#8f8f94;
+    --hair:#242427;
+    --accent:#c9c2b3;
+    --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    --display: 'Space Grotesk', Arial, sans-serif;
+    --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --maxw: 1180px;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  ::selection{background:var(--accent);color:#0b0b0c;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .hair{border-top:1px solid var(--hair);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(11,11,12,0);
+    border-bottom:1px solid transparent;
+    transition:background .3s ease, border-color .3s ease;
+  }
+  header.scrolled{
+    background:rgba(11,11,12,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hair);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:72px;
+  }
+  .logo{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:17px;
+    letter-spacing:-.01em;
+  }
+  .navlinks{display:none;gap:32px;font-size:14px;color:var(--muted);}
+  .navlinks a{transition:color .2s ease;position:relative;}
+  .navlinks a:hover{color:var(--text);}
+  .navlinks a::after{
+    content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;
+    background:var(--text);transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .navbtn{
+    display:none;
+    font-size:13px;font-family:var(--mono);
+    border:1px solid var(--hair);padding:8px 16px;border-radius:100px;
+    color:var(--text);transition:border-color .2s ease, background .2s ease;
+  }
+  .navbtn:hover{border-color:var(--text);background:var(--text);color:var(--bg);}
+
+  .menu-toggle{
+    display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;
+  }
+  .menu-toggle span{width:22px;height:1px;background:var(--text);display:block;}
+
+  .mobile-menu{
+    display:none;flex-direction:column;gap:0;
+    position:fixed;top:72px;left:0;right:0;bottom:0;
+    background:var(--bg);z-index:99;padding:24px;
+    border-top:1px solid var(--hair);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    font-family:var(--display);font-size:28px;padding:18px 0;
+    border-bottom:1px solid var(--hair);
+  }
+
+  @media (min-width:860px){
+    .navlinks{display:flex;}
+    .navbtn{display:inline-block;}
+    .menu-toggle{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding-top:120px;padding-bottom:80px;
+    position:relative;
+  }
+  .hero .eyebrow{margin-bottom:28px;}
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(48px, 11vw, 128px);
+    line-height:.94;
+    letter-spacing:-.02em;
+  }
+  .role-ticker{
+    margin-top:22px;
+    font-family:var(--mono);
+    font-size:clamp(14px,3vw,20px);
+    color:var(--accent);
+    min-height:1.6em;
+  }
+  .role-ticker::before{content:'( ';color:var(--muted);}
+  .role-ticker::after{content:' )';color:var(--muted);}
+  .hero p.pitch{
+    margin-top:36px;
+    max-width:560px;
+    font-size:clamp(16px,2.4vw,19px);
+    color:var(--muted);
+    line-height:1.65;
+  }
+  .hero .meta-row{
+    margin-top:48px;
+    display:flex;flex-wrap:wrap;gap:12px 32px;
+    font-family:var(--mono);font-size:13px;color:var(--muted);
+  }
+  .hero .meta-row strong{color:var(--text);font-weight:500;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:100px 0;}
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:56px;flex-wrap:wrap;gap:12px;
+  }
+  .section-head h2{
+    font-family:var(--display);font-weight:600;
+    font-size:clamp(30px,5vw,48px);letter-spacing:-.01em;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;grid-template-columns:1fr;gap:48px;
+  }
+  .about-text p{
+    font-size:clamp(17px,2.2vw,20px);color:var(--text);opacity:.92;
+    max-width:640px;line-height:1.75;
+  }
+  .fact-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--hair);}
+  .fact-list dl{
+    display:flex;justify-content:space-between;padding:16px 0;
+    border-bottom:1px solid var(--hair);font-size:14px;
+  }
+  .fact-list dt{color:var(--muted);}
+  .fact-list dd{font-family:var(--mono);text-align:right;}
+
+  @media (min-width:860px){
+    .about-grid{grid-template-columns:1.4fr .8fr;}
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{display:flex;flex-direction:column;}
+  .tl-item{
+    display:grid;grid-template-columns:1fr;gap:8px;
+    padding:32px 0;border-bottom:1px solid var(--hair);
+  }
+  .tl-item:first-child{border-top:1px solid var(--hair);}
+  .tl-period{font-family:var(--mono);font-size:13px;color:var(--muted);}
+  .tl-role{font-family:var(--display);font-size:clamp(20px,3vw,26px);font-weight:600;margin-top:6px;}
+  .tl-org{color:var(--accent);font-size:14px;margin-top:4px;}
+  .tl-bullets{margin-top:16px;color:var(--muted);font-size:15px;line-height:1.7;max-width:680px;}
+  .tl-bullets li{list-style:none;position:relative;padding-left:18px;margin-top:8px;}
+  .tl-bullets li::before{content:'—';position:absolute;left:0;color:var(--hair);}
+
+  @media (min-width:860px){
+    .tl-item{grid-template-columns:160px 1fr;gap:32px;}
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .featured{display:flex;flex-direction:column;gap:1px;background:var(--hair);}
+  .feat-item{
+    background:var(--bg);padding:40px 0;
+  }
+  .feat-top{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;
+  }
+  .feat-name{font-family:var(--display);font-weight:700;font-size:clamp(32px,6vw,56px);letter-spacing:-.01em;}
+  .feat-tag{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.1em;}
+  .feat-link{
+    font-family:var(--mono);font-size:13px;color:var(--text);
+    border:1px solid var(--hair);padding:10px 18px;border-radius:100px;white-space:nowrap;
+    transition:border-color .2s ease, background .2s ease, color .2s ease;
+  }
+  .feat-link:hover{background:var(--text);color:var(--bg);border-color:var(--text);}
+  .feat-desc{margin-top:20px;color:var(--muted);font-size:15px;line-height:1.7;max-width:680px;}
+  .feat-desc li{list-style:none;position:relative;padding-left:18px;margin-top:10px;}
+  .feat-desc li::before{content:'—';position:absolute;left:0;color:var(--hair);}
+  .feat-demo{margin-top:18px;font-family:var(--mono);font-size:13px;color:var(--accent);}
+
+  .more-head{
+    margin-top:80px;margin-bottom:28px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  }
+  .more-grid{
+    display:grid;grid-template-columns:1fr;
+    border-top:1px solid var(--hair);
+  }
+  .more-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 4px;border-bottom:1px solid var(--hair);
+    font-family:var(--display);font-size:18px;
+    transition:padding-left .25s ease, color .25s ease;
+  }
+  .more-item:hover{padding-left:12px;color:var(--accent);}
+  .more-item span.arrow{font-family:var(--mono);font-size:14px;color:var(--muted);}
+
+  @media (min-width:640px){
+    .more-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  .portfolio-cta{margin-top:36px;font-size:14px;color:var(--muted);}
+  .portfolio-cta a{color:var(--text);border-bottom:1px solid var(--hair);}
+  .portfolio-cta a:hover{border-color:var(--text);}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid;grid-template-columns:1fr;gap:40px;}
+  .skill-block .eyebrow{margin-bottom:16px;}
+  .skill-flow{font-size:17px;line-height:2;color:var(--text);opacity:.9;}
+  .skill-flow span{color:var(--muted);}
+  .skill-flow span::after{content:' · ';color:var(--hair);}
+  .skill-flow span:last-child::after{content:'';}
+
+  @media (min-width:860px){
+    .skills-grid{grid-template-columns:1.3fr .7fr .7fr;}
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-hero h2{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(40px,9vw,96px);line-height:1;letter-spacing:-.02em;
+  }
+  .contact-list{margin-top:56px;display:flex;flex-direction:column;}
+  .contact-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 0;border-top:1px solid var(--hair);
+    font-family:var(--mono);font-size:15px;
+    transition:padding-left .25s ease;
+  }
+  .contact-list .contact-row:last-child{border-bottom:1px solid var(--hair);}
+  .contact-row:hover{padding-left:10px;color:var(--accent);}
+  .contact-row .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em;}
+
+  footer{padding:32px 0;color:var(--muted);font-size:13px;font-family:var(--mono);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="logo">Brian Adems</a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+    </div>
+    <a href="#contact" class="navbtn">Get in touch</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="eyebrow">Portfolio — 2026</div>
+      <h1>Brian<br>Adems</h1>
+      <div class="role-ticker" id="roleTicker">Web Designer</div>
+      <p class="pitch">I design and launch marketing websites, SaaS landing pages, and brand-driven digital experiences — managing every project end-to-end, from discovery through final delivery.</p>
+      <div class="meta-row">
+        <span>Based in <strong>France</strong></span>
+        <span>Available for <strong>freelance &amp; full-time</strong></span>
+        <span><strong>18+</strong> projects shipped</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>About</h2>
+        <div class="eyebrow">( 01 )</div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Web Designer and Framer Specialist with experience designing and launching 18+ marketing websites, SaaS landing pages, and brand-driven digital experiences across hospitality, real estate, technology, fashion, and creative industries. Skilled in responsive design, visual systems, and conversion-focused interfaces. I manage projects end-to-end from discovery through final delivery, collaborating remotely with clients and cross-functional teams.</p>
+        </div>
+        <div class="fact-list">
+          <dl><dt>Location</dt><dd>France</dd></dl>
+          <dl><dt>Education</dt><dd>M.A. Art Direction &amp; Semiology</dd></dl>
+          <dl><dt>Languages</dt><dd>AR · FR · EN · ES</dd></dl>
+          <dl><dt>Behance</dt><dd>bryan_adems</dd></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <div class="eyebrow">( 02 )</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-period">2024 — Present</div>
+          <div>
+            <div class="tl-role">Freelance Web Designer</div>
+            <div class="tl-org">Independent · Remote</div>
+            <ul class="tl-bullets">
+              <li>Designed and launched 18+ websites and concept projects across SaaS, hospitality, fashion, real estate, and creative industries by managing projects from discovery through final delivery using Framer and Figma.</li>
+              <li>Developed reusable design systems and component libraries to maintain visual consistency and improve scalability across multi-page website builds.</li>
+              <li>Translated business requirements into responsive digital experiences by producing wireframes, user flows, and production-ready deliverables.</li>
+              <li>Collaborated remotely with clients and stakeholders across multiple markets while managing timelines, project communication, and design feedback cycles.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">2023 — 2024</div>
+          <div>
+            <div class="tl-role">Web Design Project Coordinator</div>
+            <div class="tl-org">NFinte · Remote</div>
+            <ul class="tl-bullets">
+              <li>Coordinated website deliverables across designers, developers, and stakeholders by maintaining project documentation, timelines, and delivery workflows.</li>
+              <li>Supported design consistency across digital deliverables while assisting in project tracking, milestone management, and cross-functional communication.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">Education</div>
+          <div>
+            <div class="tl-role">M.A. Art Direction &amp; Semiology</div>
+            <div class="tl-org">University of Algiers — Bab El Oued</div>
+            <ul class="tl-bullets">
+              <li>Visual semiotics, creative direction, brand communication, and applied visual systems.</li>
+              <li>Graphic Design — Certificate, NFinte: visual design fundamentals, composition, typography, and audience attention principles.</li>
+              <li>Project Management — Certificate.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <div class="eyebrow">( 03 )</div>
+      </div>
+
+      <div class="featured">
+        <div class="feat-item">
+          <div class="feat-top">
+            <div>
+              <div class="feat-name">NOXE</div>
+              <div class="feat-tag">Creative Agency Website</div>
+            </div>
+            <a class="feat-link" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener">View case study ↗</a>
+          </div>
+          <ul class="feat-desc">
+            <li>Designed an interactive agency website featuring advanced Framer motion design and a differentiated brand identity system built to strengthen agency positioning and visitor engagement.</li>
+          </ul>
+          <div class="feat-demo">Demonstrates: multi-page architecture, advanced interaction design, motion-led branding, component-based systems in Framer.</div>
+        </div>
+
+        <div class="feat-item">
+          <div class="feat-top">
+            <div>
+              <div class="feat-name">SYNTH</div>
+              <div class="feat-tag">AI SaaS Landing Page</div>
+            </div>
+            <a class="feat-link" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener">View case study ↗</a>
+          </div>
+          <ul class="feat-desc">
+            <li>Designed a conversion-focused SaaS landing page featuring structured feature presentation, pricing hierarchy, and onboarding flows optimized for a B2B and prosumer audience.</li>
+          </ul>
+          <div class="feat-demo">Demonstrates: information hierarchy, conversion optimization, SaaS design patterns, responsive implementation, user flow logic.</div>
+        </div>
+
+        <div class="feat-item">
+          <div class="feat-top">
+            <div>
+              <div class="feat-name">HAVEN</div>
+              <div class="feat-tag">Real Estate Platform</div>
+            </div>
+            <a class="feat-link" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener">View case study ↗</a>
+          </div>
+          <ul class="feat-desc">
+            <li>Designed a premium real estate marketing website featuring property search, filtering, and conversion-focused layouts built to support lead generation and premium brand positioning.</li>
+          </ul>
+          <div class="feat-demo">Demonstrates: multi-page architecture, design systems, responsive web design, end-to-end project delivery in Framer.</div>
+        </div>
+      </div>
+
+      <div class="more-head">( More work — Behance )</div>
+      <div class="more-grid">
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>CANDELA</span><span class="arrow">↗</span></a>
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>WATCH HUNT</span><span class="arrow">↗</span></a>
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>VORDA</span><span class="arrow">↗</span></a>
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>Le Palais d'Or</span><span class="arrow">↗</span></a>
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>STON</span><span class="arrow">↗</span></a>
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>ESCAPE</span><span class="arrow">↗</span></a>
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>SPACEKIT</span><span class="arrow">↗</span></a>
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>MARIELA</span><span class="arrow">↗</span></a>
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>Crestfund</span><span class="arrow">↗</span></a>
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>spoon-website64</span><span class="arrow">↗</span></a>
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>NOIR</span><span class="arrow">↗</span></a>
+        <a class="more-item" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener"><span>FORM Studio</span><span class="arrow">↗</span></a>
+      </div>
+      <div class="portfolio-cta">See all 18+ projects on <a href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener">Behance ↗</a></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <div class="eyebrow">( 04 )</div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-block">
+          <div class="eyebrow">Core Skills</div>
+          <div class="skill-flow">
+            <span>Web Design</span><span>UI Design</span><span>Responsive Design</span><span>Landing Page Design</span><span>Marketing Website Design</span><span>Design Systems</span><span>Information Architecture</span><span>Wireframing</span><span>Prototyping</span><span>User Flows</span><span>Interaction Design</span><span>Visual Design</span><span>SaaS Design</span><span>Brand Identity</span><span>Conversion Optimization</span><span>Component Libraries</span><span>Project Management</span><span>Cross-Functional Collaboration</span><span>Client Communication</span><span>Remote Collaboration</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="eyebrow">Tools</div>
+          <div class="skill-flow">
+            <span>Framer</span><span>Figma</span><span>Adobe Creative Suite</span><span>Canva</span><span>Editor X</span><span>Slack</span><span>Notion</span><span>Trello</span><span>Zoom</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="eyebrow">Languages</div>
+          <div class="skill-flow">
+            <span>Arabic — Native</span><span>French — Native</span><span>English — C2</span><span>Spanish — B2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">( 05 )</div>
+      </div>
+      <div class="contact-hero">
+        <h2>Let's build<br>something.</h2>
+      </div>
+      <div class="contact-list">
+        <a class="contact-row" href="mailto:ademsbryan170@gmail.com">
+          <span class="label">Email</span><span>ademsbryan170@gmail.com</span>
+        </a>
+        <a class="contact-row" href="tel:+213795146366">
+          <span class="label">Phone</span><span>+213 795 146 366</span>
+        </a>
+        <a class="contact-row" href="https://www.linkedin.com/in/brian-adems/" target="_blank" rel="noopener">
+          <span class="label">LinkedIn</span><span>linkedin.com/in/brian-adems ↗</span>
+        </a>
+        <a class="contact-row" href="https://www.behance.net/bryan_adems" target="_blank" rel="noopener">
+          <span class="label">Behance</span><span>behance.net/bryan_adems ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© <span id="year"></span> Brian Adems</span>
+  <span>Web Designer · UI Designer · Framer Specialist</span>
+</footer>
+
+<script>
+  // Header background on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Role ticker
+  const roles = ['Web Designer', 'UI Designer', 'Framer Specialist'];
+  const ticker = document.getElementById('roleTicker');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % roles.length;
+      ticker.style.opacity = 0;
+      setTimeout(() => {
+        ticker.textContent = roles[i];
+        ticker.style.opacity = 1;
+      }, 250);
+    }, 2200);
+    ticker.style.transition = 'opacity .25s ease';
+  }
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
